@@ -1,5 +1,6 @@
 class Solution {
 public:
+//idhellam solve panna mudidhu simple greedy and observation and simulation problems solve panna mudila kaduppa iruku
 int find(int x,vector<int>&parent){
       if(parent[x]==x){
            return x;
