@@ -1,37 +1,46 @@
 class Solution {
 public:
     int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {
-        int m=maze.size();
-        int n=maze[0].size();
-        vector<vector<int>>vis(m,vector<int>(n,0));
-        queue<tuple<int,int,int>>q;
-        q.push({entrance[0],entrance[1],1});
-        int dr[]={-1,1,0,0};
-        int dc[]={0,0,-1,1};
-        vis[entrance[0]][entrance[1]]=1;
-        while(!q.empty()){
-              auto [r,c,dist]=q.front();
-              q.pop();
-              for(int k=0;k<4;k++){
-                 int nr=r+dr[k];
-                 int nc=c+dc[k];
-                 if(nr>=maze.size()||nc>=maze[0].size()||nr<0||nc<0){
-                     continue;
-                 }
-                 if(vis[nr][nc]==1){
-                    continue;
-                 }
-                 if(maze[nr][nc]=='+'){
-                    continue;
-                 }
-                 if(nr==0||nc==0||nr==maze.size()-1||nc==maze[0].size()-1){
-                     return dist;
-                 }
-                 vis[nr][nc]=1;
-                 q.push({nr,nc,dist+1});
+             queue<tuple<int,int,int>>q;
+             int m=maze.size();
+             int n=maze[0].size();
+             vector<vector<int>>vis(m,vector<int>(n,0));
+             int st1=entrance[0];
+             int st2=entrance[1];
+             vis[st1][st2]=1;
 
-              }
-        }
-        return -1;
+             q.push({0,st1,st2});
+             while(!q.empty()){
+                   auto[d,r,c]=q.front();
+                   q.pop();
+                   if((r==0||r==m-1||c==0||c==n-1)&&!(r==st1&&c==st2)){
+                        return d;
+                   }
+                   if(c-1>=0){
+                     if(vis[r][c-1]==0&&maze[r][c-1]=='.'){
+                          vis[r][c-1]=1;
+                          q.push({d+1,r,c-1});
+                     }
+                   }
+                   if(c+1<n){
+                      if(vis[r][c+1]==0&&maze[r][c+1]=='.'){
+                          vis[r][c+1]=1;
+                          q.push({d+1,r,c+1});
+                      }
+                   }
+                   if(r-1>=0){
+                      if(vis[r-1][c]==0&&maze[r-1][c]=='.'){
+                          vis[r-1][c]=1;
+                          q.push({d+1,r-1,c});
+                      }
+                   }
+                   if(r+1<m){
+                      if(vis[r+1][c]==0&&maze[r+1][c]=='.'){
+                          vis[r+1][c]=1;
+                          q.push({d+1,r+1,c});
+                      }
+                   }
+             }
+             return -1;
     }
 };
