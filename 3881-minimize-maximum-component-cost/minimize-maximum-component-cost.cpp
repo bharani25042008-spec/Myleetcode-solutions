@@ -1,5 +1,8 @@
 class Solution {
 public:
+//it's really so much fun bro 
+//what an observation skills bharani proud myself 
+//aana vittutiyae😞
 int find(int x,vector<int>&parent){
        if(parent[x]==x){
             return x;
