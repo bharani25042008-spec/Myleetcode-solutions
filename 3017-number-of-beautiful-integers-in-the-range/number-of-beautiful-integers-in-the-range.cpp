@@ -1,5 +1,6 @@
 class Solution {
 public:
+//sariyava thavarava sirikira siripuku ava tha karanama
 int dp[17][2][2][11][11][21];
 int even(int n){
       if(n%2==0) return 1;
