@@ -1,5 +1,7 @@
 class Solution {
 public:
+//day by day it is getting worser bro
+
 bool c(char ch){
      if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') return true;
      return false;
