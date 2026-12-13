@@ -8,7 +8,7 @@ public:
         
         int nt=func(i+1,prev,nums,dp,prime);
         int t=0;
-        if (prev==-1|| prime[abs(nums[i]-nums[prev])]==1) {
+        if (prev==-1||prime[abs(nums[i]-nums[prev])]==1) {
             t = 1 + func(i + 1,i,nums,dp,prime);
         }
         return dp[i][prev+1]=max(t,nt);
