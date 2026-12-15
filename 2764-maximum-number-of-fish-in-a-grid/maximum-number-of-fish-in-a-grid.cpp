@@ -1,42 +1,42 @@
 class Solution {
 public:
-    int fun(vector<vector<int>>&grid,int i,int j,vector<vector<int>>&vis){
-        if(i<0 || i>=grid.size() || j<0 || j>=grid[0].size())return 0;
-        if(grid[i][j]==0)return 0;
-        if(vis[i][j]==1)return 0;
-        vis[i][j]=1;
-        int l=fun(grid,i,j-1,vis);
-        int r=fun(grid,i,j+1,vis);
-        int u=fun(grid,i-1,j,vis);
-        int d=fun(grid,i+1,j,vis);
-        // vis[i][j]=0;
-        //idhu ok function la than mistake 
-        //appo ippo wrong answer varuthu adhan pa functions logic la than mistake andha 4 weights um 
-        return grid[i][j]+(l+r+d+u);
-    }
     int findMaxFish(vector<vector<int>>& grid) {
+        int n=grid.size();
+        int m=grid[0].size();
+        vector<vector<int>>vis(n,vector<int>(m,0));
+        int dr[]={1,-1,0,0};
+        int dc[]={0,0,1,-1};
         int mx=0;
-        int m=grid.size();
-        int n=grid[0].size();
-        vector<vector<int>>vis(m,vector<int>(n,0));
+        //pathiya kandupudichiten ennadhu
         for(int i=0;i<grid.size();i++){
-            for(int j=0;j<grid[i].size();j++){
-                 if(grid[i][j]!=0&&vis[i][j]==0){
-                       mx=max(mx,fun(grid,i,j,vis));
-                 }
+            for(int j=0;j<grid[0].size();j++){
+                queue<pair<int,int>>q;
+                int sum=0;
+                if(grid[i][j]!=0 && vis[i][j]!=1){
+                    q.push({i,j});
+                    vis[i][j]=1;//inga i i nu potrundha
+                    while(!q.empty()){
+                        auto[r,c]=q.front();
+                        q.pop();
+                        sum+=grid[r][c];
+                        for(int k=0;k<4;k++){
+                            int nr=dr[k]+r;
+                            int nc=dc[k]+c;
+                            if(nr<0 || nr>=n || nc<0 || nc>=m){
+                                continue;
+                            }
+                            if(vis[nr][nc]==1)continue;
+                            if(grid[nr][nc]==0)continue;
+                            vis[nr][nc]=1;
+                            q.push({nr,nc});
+                        }
+                    }
+                    mx=max(sum,mx);
+                }
+                
             }
         }
         return mx;
+        
     }
 };
-//aama pa wrong answer than varudhu seri ennanu paapom 
-//one min question read pannitu varen question maranthuten
-// ok paaru
-//dp maari thana think panniruka ama extra backracking illaya puriyala enna kekura
-//edhukaaga vis aana cell ah un visit pannra 12 th line
-//athu ippo nee parameter aah pass panna athunala nee atha edututa first na apdi podalaiye
-// adha kekala pa oru cell ah once thaana use panna mudium
-//apdithana neraiya time visit pannalama
-//no once nee oru cell ah choose panta avlothan nee thirumba revisit panna koodadhu
-//athan visited array vachiruken first nee mark pannriya vis[i][j]=1 nu appo enna aagum adhu mark aaidum next function calls ku appram nee adha 
-//unlock pannra i mean unvisit pannra vis[i][j]=0 nu pottu// so adhu vara koodadhu
