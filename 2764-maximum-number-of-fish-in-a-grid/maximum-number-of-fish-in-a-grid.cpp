@@ -7,14 +7,13 @@ public:
         int dr[]={1,-1,0,0};
         int dc[]={0,0,1,-1};
         int mx=0;
-        //pathiya kandupudichiten ennadhu
         for(int i=0;i<grid.size();i++){
             for(int j=0;j<grid[0].size();j++){
                 queue<pair<int,int>>q;
                 int sum=0;
                 if(grid[i][j]!=0 && vis[i][j]!=1){
                     q.push({i,j});
-                    vis[i][j]=1;//inga i i nu potrundha
+                    vis[i][j]=1;
                     while(!q.empty()){
                         auto[r,c]=q.front();
                         q.pop();
