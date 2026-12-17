@@ -14,7 +14,7 @@ long long c(int n,int d,vector<int>&nums){
       long long ans=nums.size();
       while(l<=r){
           int mid=(l+r)/2;
-          if(nums[mid]>=n+d){
+          if((nums[mid]-n)>=d){
               ans=mid;
               r=mid-1;
           }else{
