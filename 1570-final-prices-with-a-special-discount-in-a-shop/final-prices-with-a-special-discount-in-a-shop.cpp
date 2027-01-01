@@ -1,5 +1,6 @@
 class Solution {
 public:
+//optimal soln poduvoma
     vector<int> finalPrices(vector<int>& prices) {
            int n=prices.size();
            vector<int>nse(n,n);
